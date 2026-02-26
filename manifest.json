@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "1Life1Eye - Gentle Eye Care",
+  "version": "1.0.0",
+  "description": "Gentle eye care reminders for programmers with customizable schedules and comfort view",
+  
+  "permissions": [
+    "alarms",
+    "storage",
+    "scripting",
+    "offscreen",
+    "notifications",
+    "tabs",
+    "contextMenus"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  
+  "background": {
+    "service_worker": "bg.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["overlay.css"]
+    }
+  ],
+  
+  "action": {
+    "default_popup": "",
+    "default_title": "1Life1Eye - Eye Care",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  
+  "options_page": "options.html",
+  
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["overlay.css", "audio/chime.mp3"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
